@@ -1,3 +1,4 @@
+//
 import { getExpenses } from "../lib/expenses"
 
 export default async function HomePage() {
