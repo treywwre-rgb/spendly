@@ -72,7 +72,7 @@ export default function ExpenseForm() {
             </label>
             
             <div className="form-actions">
-            <button type="submit">Add Expense
+            <button type="submit" className="button">Add Expense
             </button>
             <Link href="/">Cancel</Link>
             </div>
