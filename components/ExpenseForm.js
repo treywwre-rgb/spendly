@@ -12,11 +12,13 @@ export default function ExpenseForm() {
     const [amount, setAmount] = useState("")
     const [category, setCategory] = useState(CATEGORIES[0])
     const [date, setDate] = useState("")
+    const [error, setError] = useState("")
 
     async function handleSubmit(event) {
         event.preventDefault()
+        setError("")
 
-        await fetch("/api/expenses", {
+        const response = await fetch("/api/expenses", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -28,6 +30,12 @@ export default function ExpenseForm() {
                 date,
             }),
         })
+        if (!response.ok) {
+            const data = await response.json()
+            setError(data.error)
+            return;
+        }
+
 
         router.push("/")
     }
@@ -70,6 +78,8 @@ export default function ExpenseForm() {
                     onChange={(e) => setDate(e.target.value)}
                 />
             </label>
+
+            {error && <p className="error">{error}</p>}
             
             <div className="form-actions">
             <button type="submit" className="button">Add Expense

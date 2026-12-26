@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
       <body>
         <nav className="nav">
         <Link href="/" className="logo">Spendly</Link>
-        <Link href="/expenses">Expenses</Link>
+        <Link href="/">Expenses</Link>
         <Link href="/reports">Reports</Link>
         </nav>
         {children}
