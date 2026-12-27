@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import { getExpense } from "@/lib/expenses"
-import { ExpenseForm } from "@/components/ExpenseForm"
+import  ExpenseForm  from "@/components/ExpenseForm"
 
 export default async function EditExpensePage({ params }) {
     const { id } = await params;
