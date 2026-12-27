@@ -5,21 +5,24 @@ import { useRouter } from "next/navigation"
 import { CATEGORIES } from "../lib/categories"
 import Link from "next/link"
 
-export default function ExpenseForm() {
-    const router = useRouter()
+export default function ExpenseForm({ expense }) {
+    const router = useRouter();
+    const isEditing = Boolean(expense);
 
-    const [title, setTitle] = useState("")
-    const [amount, setAmount] = useState("")
-    const [category, setCategory] = useState(CATEGORIES[0])
-    const [date, setDate] = useState("")
-    const [error, setError] = useState("")
+    const [title, setTitle] = useState(expense?.title ?? "");
+    const [amount, setAmount] = useState(expense?.amount ?? "");
+    const [category, setCategory] = useState(expense?.category ?? CATEGORIES[0]);
+    const [date, setDate] = useState(expense?.date ?? "");
+    const [error, setError] = useState("");
 
     async function handleSubmit(event) {
         event.preventDefault()
         setError("")
 
-        const response = await fetch("/api/expenses", {
-            method: "POST",
+        const url = isEditing ? `/api/expenses/${expense.id}` : "/api/expenses"; 
+
+        const response = await fetch(url, {
+            method: isEditing ? "PUT" : "POST",
             headers: {
                 "Content-Type": "application/json",
             },
@@ -82,7 +85,8 @@ export default function ExpenseForm() {
             {error && <p className="error">{error}</p>}
             
             <div className="form-actions">
-            <button type="submit" className="button">Add Expense
+            <button type="submit" className="button">
+                {isEditing ? "Save changes" : "Add Expense"}
             </button>
             <Link href="/">Cancel</Link>
             </div>

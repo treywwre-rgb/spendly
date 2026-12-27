@@ -33,6 +33,7 @@ export default async function HomePage() {
           </div>
           <p className="expense-amount">{formatMoney(amount.amount)}</p>
           <div className="expense-actions">
+            <Link href={`expenses/${amount.id}/edit`}>Edit</Link>
           <DeleteButton id={amount.id} />
           </div>
          </li>

@@ -89,12 +89,5 @@
     "amount": 850,
     "category": "Bills",
     "date": "2026-09-01"
-  },
-  {
-    "id": "2c28d9f7-f6ff-4ae6-97d2-1a8a73ef8724",
-    "title": "",
-    "amount": -50,
-    "category": "Food",
-    "date": "2026-10-15"
   }
 ]

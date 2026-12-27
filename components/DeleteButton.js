@@ -8,7 +8,8 @@ export default function DeleteButton({ id }) {
     async function handleDelete() {
         if (!confirm("Delete this expense?")) return;
         
-        const response = await fetch(`/api/expenses/${id}`, { method: "DELETE" });
+        const response = await fetch(`/api/expenses/${id}`, 
+            { method: "DELETE" });
         if (response.ok) {
             router.refresh();
         }
