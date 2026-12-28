@@ -1,12 +1,5 @@
 [
   {
-    "id": "7b3913f0-f80e-4c95-a9d5-62460e326ab9",
-    "title": "Coffee",
-    "amount": 4.5,
-    "category": "Food",
-    "date": "2026-12-25"
-  },
-  {
     "id": "12",
     "title": "Pizza night",
     "amount": 41.2,
@@ -78,7 +71,7 @@
   },
   {
     "id": "2",
-    "title": "Weekly Groceries",
+    "title": "Groceries",
     "amount": 92.4,
     "category": "Food",
     "date": "2026-09-04"

@@ -22,7 +22,7 @@ export default function ExpenseForm({ expense }) {
         const url = isEditing ? `/api/expenses/${expense.id}` : "/api/expenses"; 
 
         const response = await fetch(url, {
-            method: isEditing ? "PUT" : "POST",
+            method: isEditing ? "PATCH" : "POST",
             headers: {
                 "Content-Type": "application/json",
             },
