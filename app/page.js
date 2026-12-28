@@ -1,10 +1,9 @@
-//
+
 import { getExpenses } from "../lib/expenses"
 import { formatMoney, sum, getMonths } from "../lib/helpers"
 import Filters from "@/components/Filters"
 import Link from "next/link"
 import DeleteButton from "../components/DeleteButton"
-import { CATEGORIES } from "@/lib/categories"
 
 
 export default async function HomePage({ searchParams }) {
