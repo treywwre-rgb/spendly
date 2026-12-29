@@ -15,7 +15,7 @@ export default async function ReportsPage() {
                 const monthExpenses = expenses.filter((expense) =>
                     expense.date.startsWith(month)
                 );
-                const total = sum(monthExpenses.map((expense) => expense.amount));
+                const total = sum(monthExpenses);
                 
                 const breakdown = CATEGORIES.map((name) => ({
                     category: name,
@@ -34,7 +34,7 @@ export default async function ReportsPage() {
                         const previousMonthExpenses = expenses.filter((expense) =>
                             expense.date.startsWith(previousMonth)
                         );
-                        const previousTotal = sum(previousMonthExpenses.map((expense) => expense.amount));
+                        const previousTotal = sum(previousMonthExpenses);
                         difference = total - previousTotal;
                     }
                     return ( 
