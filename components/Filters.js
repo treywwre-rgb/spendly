@@ -2,16 +2,17 @@
 
 import { formatMonth } from "@/lib/helpers"
 import { useRouter } from "next/navigation"
+import { CATEGORIES } from "@/lib/categories"
 
-export default function Filters({ months, month, catergory }) {
+export default function Filters({ months, month, category }) {
     const router = useRouter()
 
     function handleMonthChange(event) {
-        router.push(`/month/${event.target.value}&category=${catergory}`)
+        router.push(`/?month/${event.target.value}&category=${category}`)
     }
 
     function handleCategoryChange(event) {
-        router.push(`/month/${month}&category=${event.target.value}`)
+        router.push(`/?month=${event.target.value}&category=${event.target.value}`)
     }
 
     return (
@@ -21,11 +22,11 @@ export default function Filters({ months, month, catergory }) {
                     <option key={m} value={m}>{formatMonth(m)}</option>
                 ))}
             </select>
-            <select value={catergory} onChange={handleCategoryChange}>
+            <select value={category} onChange={handleCategoryChange}>
                 <option value="all">All Categories</option>
-                {CATEGORIES.map((name) => {
+                {CATEGORIES.map((name) => (
                     <option key={name}>{name}</option>
-                })}
+                ))}
             </select>
         </div>
     )
