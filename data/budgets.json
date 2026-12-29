@@ -1,6 +1,7 @@
 {
   "Food": 400,
-  "Transport": 150,
+  "Transportation": 150,
+  
   "Bills": 900,
   "Fun": 200,
   "Shopping": 250,

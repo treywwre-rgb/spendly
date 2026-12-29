@@ -49,7 +49,7 @@ const shownExpenses = category === "all" ? monthExpenses : monthExpenses.filter(
           key={name}
           category={name}
           spent={sum(shownExpenses.filter(expense => expense.category === name))}
-          budget={budget[name]}
+          budget={budget[name] ?? 0}
         />
       ))}
       </section>
